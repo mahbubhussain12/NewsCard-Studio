@@ -136,6 +136,58 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
  .hero h1{font-size:25px}
 }
 </style>
+
+.message-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 24px;
+}
+
+.message-card {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+.journalist-message {
+  background: linear-gradient(135deg, #fff5e9, #fffdf8);
+  border-left: 5px solid #a52b3b;
+}
+
+.prayer-message {
+  background: linear-gradient(135deg, #eaf5ec, #fbfffb);
+  border-left: 5px solid #267342;
+}
+
+.message-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.message-card h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.message-card h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.message-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .message-section {
+    grid-template-columns: 1fr;
+  }
+}
+
 </head>
 
 <body>
@@ -158,6 +210,35 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
 </section>
 
 <main class="container">
+
+<!-- বিশেষ বার্তা সেকশন শুরু -->
+<section class="message-section">
+
+  <div class="message-card journalist-message">
+    <div class="message-icon">📰</div>
+    <h3>সাংবাদিকদের প্রতি বিশেষ আহ্বান</h3>
+    <h2>সাংবাদিকতা হোক সত্যের পক্ষে, টাকার পক্ষে নয়।</h2>
+    <p>
+      সংবাদ প্রকাশের আগে সত্যতা যাচাই করুন।
+      ব্যক্তিগত আক্রোশে কাউকে হয়রানি করবেন না,
+      কারও সম্মানহানি করবেন না।
+      আপনার কলমের দায়িত্ব মানুষের কাছে সত্য তুলে ধরা।
+    </p>
+  </div>
+
+  <div class="message-card prayer-message">
+    <div class="message-icon">🕌</div>
+    <h3>নামাজের প্রতি বিশেষ আহ্বান</h3>
+    <h2>দুনিয়ার ব্যস্ততায় নামাজ ভুলে যাবেন না।</h2>
+    <p>
+      সব ব্যস্ততার মাঝেও পাঁচ ওয়াক্ত নামাজ আদায় করুন।
+      আল্লাহর সঙ্গে সম্পর্ক দৃঢ় করুন।
+    </p>
+  </div>
+
+</section>
+<!-- বিশেষ বার্তা সেকশন শেষ -->
+
 
 <section class="panel">
 
