@@ -680,33 +680,35 @@ const footerFontSize = landscape ? 22 : 27;
 
 const leftStart = 50;
 const rightEnd = w - 25;
-const gap = 25;
+const fbText = fb.length > 30 ? fb.slice(0, 27) + '...' : fb;
 
-// Clock icon
-ctx.beginPath();
-ctx.arc(30, centerY, 11, 0, Math.PI * 2);
-ctx.strokeStyle = '#fff';
+// Clock icon - vertically centered
+const clockX = 30;
+const clockY = centerY;
+
+ctx.save();
+ctx.strokeStyle = '#ffffff';
 ctx.lineWidth = 2.5;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.arc(clockX, clockY, 11, 0, Math.PI * 2);
 ctx.stroke();
 
 ctx.beginPath();
-ctx.moveTo(30, centerY - 6);
-ctx.lineTo(30, centerY);
-ctx.lineTo(35, centerY + 3);
+ctx.moveTo(clockX, clockY - 6);
+ctx.lineTo(clockX, clockY);
+ctx.lineTo(clockX + 5, clockY + 3);
 ctx.stroke();
+ctx.restore();
 
-// Facebook text
-const fbText = fb.length > 30
-  ? fb.slice(0, 27) + '...'
-  : fb;
-
+// Facebook text width
 ctx.font = '700 ' + footerFontSize + 'px "Hind Siliguri"';
 const fbWidth = ctx.measureText(fbText).width;
-const fbX = rightEnd - fbWidth - 25;
+const fbIconX = rightEnd - fbWidth - 27;
 
 // Date and time
 const dateText = (date + '  ' + time).trim();
-const dateMaxWidth = Math.max(100, fbX - leftStart - gap);
+const dateMaxWidth = Math.max(100, fbIconX - leftStart - 30);
 
 let dateFontSize = footerFontSize;
 ctx.font = '700 ' + dateFontSize + 'px "Hind Siliguri"';
@@ -719,30 +721,32 @@ while (
   ctx.font = '700 ' + dateFontSize + 'px "Hind Siliguri"';
 }
 
-ctx.fillStyle = '#fff';
+ctx.fillStyle = '#ffffff';
 ctx.textAlign = 'left';
 ctx.textBaseline = 'middle';
 ctx.fillText(dateText, leftStart, centerY, dateMaxWidth);
 
-// Facebook icon
+// Official-style Facebook blue circle with white f
 ctx.beginPath();
-ctx.arc(fbX, centerY, 12, 0, Math.PI * 2);
-ctx.fillStyle = '#fff';
+ctx.arc(fbIconX, centerY, 12, 0, Math.PI * 2);
+ctx.fillStyle = '#1877F2';
 ctx.fill();
 
-ctx.fillStyle = accent;
+// White Facebook f
+ctx.fillStyle = '#ffffff';
 ctx.font = 'bold 19px Arial';
 ctx.textAlign = 'center';
-ctx.fillText('f', fbX, centerY + 1);
+ctx.textBaseline = 'middle';
+ctx.fillText('f', fbIconX, centerY + 1);
 
 // Facebook link
-ctx.fillStyle = '#fff';
+ctx.fillStyle = '#ffffff';
 ctx.font = '700 ' + footerFontSize + 'px "Hind Siliguri"';
 ctx.textAlign = 'right';
 ctx.textBaseline = 'middle';
 ctx.fillText(fbText, rightEnd, centerY);
 
-
+ctx.textBaseline = 'alphabetic';
 
 startApp();
 </script>
