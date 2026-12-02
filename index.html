@@ -568,24 +568,6 @@ function getCenteredLines(ctx,text,maxWidth,maxLines){
 
  return lines;
 }
- if(line && lines.length<maxLines){
-  lines.push(line);
- }
-
- if(lines.length===maxLines){
-  const last=lines[maxLines-1];
-  const remaining=words.slice(words.indexOf(last.split(' ')[0]));
-  // Keep the final line compact
-  let finalLine=last;
-
-  while(ctx.measureText(finalLine+'…').width>maxWidth && finalLine.length>1){
-   finalLine=finalLine.slice(0,-1);
-  }
-  if(remaining.length>0 && words.join(' ').length>0){
-   lines[maxLines-1]=finalLine+'…';
-  }
- }
-
  return lines;
 }
 function drawCard(){
@@ -696,8 +678,7 @@ const time=$('time').value||'';
 const fb=$('fbLink').value.trim()||'Facebook Page';
 
 const centerY=footerY+footerHeight/2;
-const fontSize=landscape?22:27;
-
+const footerFontSize=landscape?22:27;
 // Date and time
 ctx.fillStyle='#fff';
 ctx.textAlign='left';
