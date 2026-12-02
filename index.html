@@ -748,7 +748,56 @@ ctx.fillText(fbText, rightEnd, centerY);
 
 ctx.textBaseline = 'alphabetic';
 
+
+function startApp() {
+  // Load saved portal profile
+  loadProfile();
+
+  // Set today's date if empty
+  if (!$('date').value) {
+    const today = new Date();
+    const localDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    $('date').value = localDate;
+  }
+
+  // Set current time if empty
+  if (!$('time').value) {
+    const now = new Date();
+    $('time').value =
+      String(now.getHours()).padStart(2, '0') + ':' +
+      String(now.getMinutes()).padStart(2, '0');
+  }
+
+  // Profile buttons
+  $('saveProfileBtn').addEventListener('click', saveProfile);
+
+  // Image uploads
+  $('photo').addEventListener('change', handlePhoto);
+  $('logoFile').addEventListener('change', handleLogo);
+
+  // Redraw card when fields change
+  [
+    'portal',
+    'fbLink',
+    'headline',
+    'date',
+    'time',
+    'size',
+    'template'
+  ].forEach(id => {
+    $(id).addEventListener('input', scheduleDraw);
+    $(id).addEventListener('change', scheduleDraw);
+  });
+
+  // Initial card rendering
+  drawCard();
+}
+
 startApp();
+
 </script>
 
 </body>
