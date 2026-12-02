@@ -182,6 +182,113 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
   margin: 0;
 }
 
+/* Popup Design */
+.message-card {
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.message-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.message-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(10, 15, 20, .72);
+  backdrop-filter: blur(7px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.message-popup.active {
+  display: flex;
+}
+
+.popup-content {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 35px 28px;
+  border-radius: 24px;
+  text-align: center;
+  animation: popupShow .3s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.popup-journalist {
+  background: linear-gradient(145deg, #fff7ed, #ffffff);
+  border-top: 6px solid #a52b3b;
+}
+
+.popup-prayer {
+  background: linear-gradient(145deg, #eaf7ed, #ffffff);
+  border-top: 6px solid #267342;
+}
+
+.popup-close {
+  position: absolute;
+  top: 13px;
+  right: 16px;
+  border: none;
+  background: #eeeeee;
+  color: #333;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.popup-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.popup-content h2 {
+  font-size: 24px;
+  margin: 10px 0 15px;
+  line-height: 1.5;
+}
+
+.popup-content p {
+  font-size: 16px;
+  line-height: 2;
+  color: #444;
+  margin: 0;
+}
+
+.popup-footer {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #777;
+}
+
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media(max-width: 500px) {
+  .popup-content {
+    padding: 30px 20px;
+  }
+
+  .popup-content h2 {
+    font-size: 21px;
+  }
+}
+
 
 </style>
 
@@ -193,6 +300,36 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
 
 </style>
 </head>
+
+<script>
+function openMessagePopup(type) {
+  const popup = document.getElementById(
+    type === 'journalist'
+      ? 'journalistPopup'
+      : 'prayerPopup'
+  );
+
+  if (popup) {
+    popup.classList.add('active');
+  }
+}
+
+function closeMessagePopup(event) {
+  if (event && event.target !== event.currentTarget) {
+    return;
+  }
+
+  document.querySelectorAll('.message-popup').forEach(popup => {
+    popup.classList.remove('active');
+  });
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeMessagePopup();
+  }
+});
+</script>
 
 <body>
 
@@ -216,11 +353,37 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
 <main class="container">
 
 <!-- বিশেষ বার্তা সেকশন শুরু -->
+
 <section class="message-section">
 
-  <div class="message-card journalist-message">
+  <div class="message-card journalist-message"
+       onclick="openMessagePopup('journalist')">
     <div class="message-icon">📰</div>
     <h3>সাংবাদিকদের প্রতি বিশেষ আহ্বান</h3>
+    <h2>সাংবাদিকতা হোক সত্যের পক্ষে, টাকার পক্ষে নয়।</h2>
+    <p>বিস্তারিত পড়তে ক্লিক করুন →</p>
+  </div>
+
+  <div class="message-card prayer-message"
+       onclick="openMessagePopup('prayer')">
+    <div class="message-icon">🕌</div>
+    <h3>নামাজের প্রতি বিশেষ আহ্বান</h3>
+    <h2>দুনিয়ার ব্যস্ততায় নামাজ ভুলে যাবেন না।</h2>
+    <p>বিস্তারিত পড়তে ক্লিক করুন →</p>
+  </div>
+
+</section>
+
+<!-- Popup 1: সাংবাদিকতা -->
+<div class="message-popup" id="journalistPopup"
+     onclick="closeMessagePopup(event)">
+  <div class="popup-content popup-journalist"
+       onclick="event.stopPropagation()">
+
+    <button class="popup-close"
+            onclick="closeMessagePopup()">×</button>
+
+    <div class="popup-icon">📰</div>
     <h2>সাংবাদিকতা হোক সত্যের পক্ষে, টাকার পক্ষে নয়।</h2>
     <p>
       সংবাদ প্রকাশের আগে সত্যতা যাচাই করুন।
@@ -228,23 +391,35 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
       কারও সম্মানহানি করবেন না।
       আপনার কলমের দায়িত্ব মানুষের কাছে সত্য তুলে ধরা।
     </p>
-  </div>
+    <div class="popup-footer">
+      সত্য প্রকাশ করুন, ন্যায়ের পক্ষে থাকুন।
+    </div>
 
-  <div class="message-card prayer-message">
-    <div class="message-icon">🕌</div>
-    <h3>নামাজের প্রতি বিশেষ আহ্বান</h3>
+  </div>
+</div>
+
+<!-- Popup 2: নামাজ -->
+<div class="message-popup" id="prayerPopup"
+     onclick="closeMessagePopup(event)">
+  <div class="popup-content popup-prayer"
+       onclick="event.stopPropagation()">
+
+    <button class="popup-close"
+            onclick="closeMessagePopup()">×</button>
+
+    <div class="popup-icon">🕌</div>
     <h2>দুনিয়ার ব্যস্ততায় নামাজ ভুলে যাবেন না।</h2>
     <p>
       সব ব্যস্ততার মাঝেও পাঁচ ওয়াক্ত নামাজ আদায় করুন।
       আল্লাহর সঙ্গে সম্পর্ক দৃঢ় করুন।
     </p>
+    <div class="popup-footer">
+      নামাজ হোক জীবনের সবচেয়ে গুরুত্বপূর্ণ অভ্যাস।
+    </div>
+
   </div>
+</div>
 
-</section>
-<!-- বিশেষ বার্তা সেকশন শেষ -->
-
-
-<section class="panel">
 
  <div class="panel-head">
   <h2>পোর্টাল প্রোফাইল</h2>
