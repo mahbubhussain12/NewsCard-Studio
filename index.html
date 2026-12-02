@@ -686,21 +686,65 @@ lines.forEach((line,index)=>{
  ctx.fillText(line,w/2,startY+(index*lineHeight));
 });
 
- // Footer
- ctx.fillStyle=accent;
- ctx.fillRect(0,footerY,w,footerHeight);
 
- const date=$('date').value||'';
- const time=$('time').value||'';
- const fb=$('fbLink').value.trim()||'Facebook Page';
+// Footer
+ctx.fillStyle=accent;
+ctx.fillRect(0,footerY,w,footerHeight);
 
- ctx.fillStyle='#fff';
- ctx.font='20px "Hind Siliguri"';
- ctx.textAlign='left';
- ctx.fillText((date+'  '+time).trim(),25,h-(landscape?23:30));
+const date=$('date').value||'';
+const time=$('time').value||'';
+const fb=$('fbLink').value.trim()||'Facebook Page';
 
- ctx.textAlign='right';
- ctx.fillText(fb.slice(0,48),w-25,h-(landscape?23:30));
+const centerY=footerY+footerHeight/2;
+const fontSize=landscape?22:27;
+
+// Date and time
+ctx.fillStyle='#fff';
+ctx.textAlign='left';
+ctx.textBaseline='middle';
+ctx.font='700 '+fontSize+'px "Hind Siliguri"';
+
+// Clock icon
+ctx.beginPath();
+ctx.arc(30,centerY,11,0,Math.PI*2);
+ctx.strokeStyle='#fff';
+ctx.lineWidth=2.5;
+ctx.stroke();
+
+ctx.beginPath();
+ctx.moveTo(30,centerY-6);
+ctx.lineTo(30,centerY);
+ctx.lineTo(35,centerY+3);
+ctx.strokeStyle='#fff';
+ctx.lineWidth=2.5;
+ctx.stroke();
+
+ctx.fillText((date+'  '+time).trim(),50,centerY);
+
+// Facebook icon
+const fbText=fb.slice(0,42);
+ctx.font='700 '+fontSize+'px Arial';
+
+const fbWidth=ctx.measureText(fbText).width;
+const fbX=w-25-fbWidth-25;
+
+ctx.beginPath();
+ctx.arc(fbX,centerY,12,0,Math.PI*2);
+ctx.fillStyle='#fff';
+ctx.fill();
+
+ctx.fillStyle=accent;
+ctx.font='bold 19px Arial';
+ctx.textAlign='center';
+ctx.fillText('f',fbX,centerY+1);
+
+// Facebook link
+ctx.fillStyle='#fff';
+ctx.font='700 '+fontSize+'px "Hind Siliguri"';
+ctx.textAlign='right';
+ctx.textBaseline='middle';
+ctx.fillText(fbText,w-25,centerY);
+
 }
 
 function downloadCard(type){
@@ -756,4 +800,3 @@ startApp();
 
 </body>
 </html>
-
