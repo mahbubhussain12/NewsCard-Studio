@@ -571,6 +571,33 @@ function getCenteredLines(ctx,text,maxWidth,maxLines){
  return lines;
 }
 
+function drawImageCover(ctx, img, x, y, width, height) {
+  const sourceWidth = img.naturalWidth || img.width;
+  const sourceHeight = img.naturalHeight || img.height;
+
+  const sourceRatio = sourceWidth / sourceHeight;
+  const targetRatio = width / height;
+
+  let cropX = 0;
+  let cropY = 0;
+  let cropWidth = sourceWidth;
+  let cropHeight = sourceHeight;
+
+  if (sourceRatio > targetRatio) {
+    cropWidth = sourceHeight * targetRatio;
+    cropX = (sourceWidth - cropWidth) / 2;
+  } else {
+    cropHeight = sourceWidth / targetRatio;
+    cropY = (sourceHeight - cropHeight) / 2;
+  }
+
+  ctx.drawImage(
+    img,
+    cropX, cropY, cropWidth, cropHeight,
+    x, y, width, height
+  );
+}
+
 function drawCard(){
  const canvas=$('canvas');
  const landscape=$('size').value==='landscape';
@@ -589,7 +616,8 @@ function drawCard(){
  const w=width,h=height;
  const template=$('template').value;
  const accent=template==='breaking'?'#a51f30':'#8d2938';
- const portal=$('portal').value.trim()||'YOUR NEWS PORTAL';
+ const portal=$('po
+rtal').value.trim()||'YOUR NEWS PORTAL';
  const title=$('headline').value.trim()||'আপনার সংবাদের শিরোনাম এখানে থাকবে';
 
  ctx.clearRect(0,0,w,h);
