@@ -135,7 +135,57 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
  .grid2{gap:8px}
  .hero h1{font-size:25px}
 }
+.message-section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
 
+.message-card {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+.journalist-message {
+  background: linear-gradient(135deg, #fff5e9, #fffdf8);
+  border-left: 5px solid #a52b3b;
+}
+
+.prayer-message {
+  background: linear-gradient(135deg, #eaf5ec, #fbfffb);
+  border-left: 5px solid #267342;
+}
+
+.message-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.message-card h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.message-card h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.message-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .message-section {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 
 .message-section {
