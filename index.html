@@ -767,10 +767,12 @@ async function startApp(){
  loadProfile();
 
  try{
-  if(document.fonts && document.fonts.ready){
-   await document.fonts.ready;
-  }
- }catch(e){}
+  await document.fonts.load('700 46px "Hind Siliguri"');
+  await document.fonts.load('400 18px "Hind Siliguri"');
+  await document.fonts.ready;
+ }catch(e){
+  console.log('Font loading error:',e);
+ }
 
  drawCard();
 }
