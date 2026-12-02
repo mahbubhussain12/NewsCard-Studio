@@ -537,22 +537,37 @@ function getCenteredLines(ctx,text,maxWidth,maxLines){
  const words=String(text).trim().split(/\s+/);
  const lines=[];
  let line='';
+ let truncated=false;
 
  for(let i=0;i<words.length;i++){
   const test=line?line+' '+words[i]:words[i];
 
-  if(ctx.measureText(test).width>maxWidth && line){
-   lines.push(line);
-   line=words[i];
-
-   if(lines.length>=maxLines){
+  if(ctx.measureText(test).width<=maxWidth){
+   line=test;
+  }else{
+   if(lines.length<maxLines-1){
+    if(line) lines.push(line);
+    line=words[i];
+   }else{
+    truncated=true;
     break;
    }
-  }else{
-   line=test;
   }
  }
 
+ if(line){
+  if(truncated){
+   while(ctx.measureText(line+'…').width>maxWidth && line.length>1){
+    line=line.slice(0,-1);
+   }
+   lines.push(line+'…');
+  }else{
+   lines.push(line);
+  }
+ }
+
+ return lines;
+}
  if(line && lines.length<maxLines){
   lines.push(line);
  }
@@ -741,3 +756,4 @@ startApp();
 
 </body>
 </html>
+
