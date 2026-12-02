@@ -289,8 +289,87 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
   }
 }
 
+/* Compact Photo Crop Editor */
+.photo-editor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 12px 0;
+}
 
-</style>
+.photo-upload-box,
+.crop-editor {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: #faf9f7;
+  min-width: 0;
+}
+
+.photo-upload-box input {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.crop-editor-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+  color: var(--accent);
+}
+
+.crop-control {
+  margin: 9px 0;
+}
+
+.crop-control label {
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.crop-control input[type="range"] {
+  padding: 0;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.crop-reset {
+  width: 100%;
+  padding: 7px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+@media(max-width:500px) {
+  .photo-editor-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+#fbLink {
+  height: 45px;
+}
+
+#saveProfileBtn {
+  height: 45px;
+  padding: 0 15px;
+}
+
+#fbLink {
+  height: 45px !important;
+  box-sizing: border-box;
+  display: block;
+}
+
+#saveProfileBtn {
+  height: 45px !important;
+  box-sizing: border-box;
+  display: block;
+  margin-top: 0;
+  transform: translateY(-15px);
+}
 
 
 </style>
@@ -298,8 +377,6 @@ footer{text-align:center;color:#92949a;font-size:12px;padding:20px}
 
 <body>
 
-</style>
-</head>
 
 <script>
 function openMessagePopup(type) {
@@ -422,6 +499,7 @@ document.addEventListener('keydown', function(event) {
 
 
  <div class="panel-head">
+  <section class="panel"></section>
   <h2>পোর্টাল প্রোফাইল</h2>
   <span class="step">01 / PROFILE</span>
  </div>
@@ -510,6 +588,57 @@ document.addEventListener('keydown', function(event) {
   <label>নতুন নিউজের ছবি আপলোড করুন</label>
   <input type="file" id="photo" accept="image/*">
  </div>
+ <div class="field">
+    <label>ছবি Zoom করুন</label>
+    <input type="range" id="photoZoom"
+           min="1" max="3" step="0.1" value="1">
+</div>
+
+<div class="field">
+    <label>ছবির অবস্থান (Horizontal)</label>
+    <input type="range" id="photoX"
+           min="-500" max="500" value="0">
+</div>
+
+
+<div class="photo-editor-layout">
+
+  <div class="photo-upload-box">
+    <div class="crop-editor-title">📷 ছবি আপলোড</div>
+    <input type="file" id="photo" accept="image/*">
+    <div class="hint">PNG অথবা JPG ছবি দিন</div>
+  </div>
+
+  <div class="crop-editor">
+    <div class="crop-editor-title">✂️ Photo Crop Editor</div>
+
+    <div class="crop-control">
+      <label>Zoom In / Out</label>
+      <input type="range" id="photoZoom"
+             min="1" max="3" step="0.1" value="1">
+    </div>
+
+    <div class="crop-control">
+      <label>Horizontal — ডানে / বামে</label>
+      <input type="range" id="photoX"
+             min="-500" max="500" value="0">
+    </div>
+
+    <div class="crop-control">
+      <label>Vertical — উপরে / নিচে</label>
+      <input type="range" id="photoY"
+             min="-500" max="500" value="0">
+    </div>
+
+    <button type="button"
+            class="btn btn-light crop-reset"
+            onclick="resetPhotoCrop()">
+      ↺ Crop Reset
+    </button>
+  </div>
+
+</div>
+
 
  <div class="grid2">
   <div class="field">
@@ -526,9 +655,8 @@ document.addEventListener('keydown', function(event) {
   <div class="field">
    <label>কার্ডের সাইজ</label>
    <select id="size">
-    <option value="square">1080 × 1080</option>
-    <option value="landscape">1200 × 675</option>
-   </select>
+<option value="square" selected>1080 × 1080</option>
+  </select>
   </div>
   <div class="field">
    <label>ডিজাইন টেমপ্লেট</label>
@@ -551,7 +679,7 @@ document.addEventListener('keydown', function(event) {
  </div>
 
  <div class="preview-wrap">
-  <canvas id="canvas" width="1080" height="1080"></canvas>
+ <canvas id="canvas" width="1080" height="1080"></canvas>
  </div>
 
  <div class="preview-controls">
@@ -608,16 +736,50 @@ function scheduleDraw(){
  drawTimer = setTimeout(drawCard,80);
 }
 
+let photoZoom = 1;
+let photoX = 0;
+let photoY = 0;
+
 async function handlePhoto(event){
  const file = event.target.files[0];
  if(!file)return;
  try{
   newsImage = await loadImage(file);
+
+  photoZoom = 1;
+  photoX = 0;
+  photoY = 0;
+
+  $('photoZoom').value = 1;
+  $('photoX').value = 0;
+  $('photoY').value = 0;
+
   drawCard();
  }catch(e){
   alert('ছবিটি লোড করা যায়নি। অন্য ছবি ব্যবহার করুন।');
  }
 }
+
+function resetPhotoCrop(){
+ photoZoom = 1;
+ photoX = 0;
+ photoY = 0;
+ $('photoZoom').value = 1;
+ $('photoX').value = 0;
+ $('photoY').value = 0;
+ drawCard();
+}
+
+function updatePhotoCrop(){
+ photoZoom = Number($('photoZoom').value);
+ photoX = Number($('photoX').value);
+ photoY = Number($('photoY').value);
+ drawCard();
+}
+
+$('photoZoom').addEventListener('input', updatePhotoCrop);
+$('photoX').addEventListener('input', updatePhotoCrop);
+$('photoY').addEventListener('input', updatePhotoCrop);
 
 async function handleLogo(event){
  const file = event.target.files[0];
@@ -860,10 +1022,8 @@ function drawImageCover(ctx, img, x, y, width, height) {
 
 function drawCard(){
  const canvas=$('canvas');
- const landscape=$('size').value==='landscape';
-
- const width=landscape?1200:1080;
- const height=landscape?675:1080;
+ const width = 1080;
+const height = 1080;
 
  if(canvas.width!==width || canvas.height!==height){
   canvas.width=width;
@@ -893,7 +1053,7 @@ const portal=$('portal').value.trim()||'YOUR NEWS PORTAL';
   const ratio=Math.min(maxW/logoImage.width,maxH/logoImage.height);
   const lw=logoImage.width*ratio;
   const lh=logoImage.height*ratio;
-  ctx.drawImage(logoImage,25, (h*.14-lh)/2,lw,lh);
+  ctx.drawImage(logoImage,25, (h*.14-lh)/2 - 8,lw,lh);
  }
 
  // Portal title
@@ -917,10 +1077,41 @@ const portal=$('portal').value.trim()||'YOUR NEWS PORTAL';
  }
 
  const imageY=template==='breaking'?h*.22:h*.17;
- const imageH=landscape?h*.48:h*.43;
-
+const imageH = h * 0.50;
  if(newsImage){
-  drawImageCover(ctx,newsImage,0,imageY,w,imageH);
+  const zoom = photoZoom || 1;
+
+const cropWidth = w / zoom;
+const cropHeight = h / zoom;
+
+const sourceWidth = newsImage.naturalWidth;
+const sourceHeight = newsImage.naturalHeight;
+
+const scale = Math.max(
+  w / sourceWidth,
+  imageH / sourceHeight
+) * zoom;
+
+const drawWidth = sourceWidth * scale;
+const drawHeight = sourceHeight * scale;
+
+const offsetX = (w - drawWidth) / 2 + photoX;
+const offsetY = (imageH - drawHeight) / 2 + photoY;
+
+ctx.save();
+ctx.beginPath();
+ctx.rect(0, imageY, w, imageH);
+ctx.clip();
+
+ctx.drawImage(
+  newsImage,
+  offsetX,
+  imageY + offsetY,
+  drawWidth,
+  drawHeight
+);
+
+ctx.restore();
  }else{
   ctx.fillStyle='#dedbd5';
   ctx.fillRect(0,imageY,w,imageH);
@@ -931,8 +1122,8 @@ const portal=$('portal').value.trim()||'YOUR NEWS PORTAL';
  }
 
 // Headline - Vertically and horizontally centered
-const footerHeight=landscape?65:85;
-const footerY=h-footerHeight;
+const footerHeight = 85;
+const footerY = h - footerHeight;
 
 const titleAreaTop=imageY+imageH;
 const titleAreaBottom=footerY;
@@ -949,9 +1140,9 @@ ctx.fillRect(
   headlineBoxBottom - headlineBoxTop
 );
 
-const lineHeight=landscape?45:60;
-const fontSize=landscape?36:46;
-const maxLines=landscape?2:3;
+const lineHeight = 60;
+const fontSize = 46;
+const maxLines = 3;
 
 ctx.fillStyle='#20232a';
 ctx.font='700 '+fontSize+'px "Hind Siliguri"';
@@ -976,7 +1167,7 @@ const time = $('time').value || '';
 const fb = $('fbLink').value.trim() || 'Facebook Page';
 
 const centerY = footerY + footerHeight / 2;
-const footerFontSize = landscape ? 22 : 27;
+const footerFontSize = 27;
 
 const leftStart = 50;
 const rightEnd = w - 25;
