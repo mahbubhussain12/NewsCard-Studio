@@ -667,113 +667,82 @@ lines.forEach((line,index)=>{
  ctx.fillText(line,w/2,startY+(index*lineHeight));
 });
 
-
 // Footer
-ctx.fillStyle=accent;
-ctx.fillRect(0,footerY,w,footerHeight);
+ctx.fillStyle = accent;
+ctx.fillRect(0, footerY, w, footerHeight);
 
-const date=$('date').value||'';
-const time=$('time').value||'';
-const fb=$('fbLink').value.trim()||'Facebook Page';
+const date = $('date').value || '';
+const time = $('time').value || '';
+const fb = $('fbLink').value.trim() || 'Facebook Page';
 
-const centerY=footerY+footerHeight/2;
-const footerFontSize=landscape?22:27;
-// Date and time
-ctx.fillStyle='#fff';
-ctx.textAlign='left';
-ctx.textBaseline='middle';
-ctx.font='700 '+footerFontSize+'px "Hind Siliguri"';
+const centerY = footerY + footerHeight / 2;
+const footerFontSize = landscape ? 22 : 27;
+
+const leftStart = 50;
+const rightEnd = w - 25;
+const gap = 25;
+
 // Clock icon
 ctx.beginPath();
-ctx.arc(30,centerY,11,0,Math.PI*2);
-ctx.strokeStyle='#fff';
-ctx.lineWidth=2.5;
+ctx.arc(30, centerY, 11, 0, Math.PI * 2);
+ctx.strokeStyle = '#fff';
+ctx.lineWidth = 2.5;
 ctx.stroke();
 
 ctx.beginPath();
-ctx.moveTo(30,centerY-6);
-ctx.lineTo(30,centerY);
-ctx.lineTo(35,centerY+3);
-ctx.strokeStyle='#fff';
-ctx.lineWidth=2.5;
+ctx.moveTo(30, centerY - 6);
+ctx.lineTo(30, centerY);
+ctx.lineTo(35, centerY + 3);
 ctx.stroke();
 
-ctx.fillText((date+'  '+time).trim(),50,centerY);
+// Facebook text
+const fbText = fb.length > 30
+  ? fb.slice(0, 27) + '...'
+  : fb;
+
+ctx.font = '700 ' + footerFontSize + 'px "Hind Siliguri"';
+const fbWidth = ctx.measureText(fbText).width;
+const fbX = rightEnd - fbWidth - 25;
+
+// Date and time
+const dateText = (date + '  ' + time).trim();
+const dateMaxWidth = Math.max(100, fbX - leftStart - gap);
+
+let dateFontSize = footerFontSize;
+ctx.font = '700 ' + dateFontSize + 'px "Hind Siliguri"';
+
+while (
+  ctx.measureText(dateText).width > dateMaxWidth &&
+  dateFontSize > 14
+) {
+  dateFontSize--;
+  ctx.font = '700 ' + dateFontSize + 'px "Hind Siliguri"';
+}
+
+ctx.fillStyle = '#fff';
+ctx.textAlign = 'left';
+ctx.textBaseline = 'middle';
+ctx.fillText(dateText, leftStart, centerY, dateMaxWidth);
 
 // Facebook icon
-const fbText=fb.slice(0,42);
-ctx.font='700 '+footerFontSize+'px Arial';
-const fbWidth=ctx.measureText(fbText).width;
-const fbX=w-25-fbWidth-25;
-
 ctx.beginPath();
-ctx.arc(fbX,centerY,12,0,Math.PI*2);
-ctx.fillStyle='#fff';
+ctx.arc(fbX, centerY, 12, 0, Math.PI * 2);
+ctx.fillStyle = '#fff';
 ctx.fill();
 
-ctx.fillStyle=accent;
-ctx.font='bold 19px Arial';
-ctx.textAlign='center';
-ctx.fillText('f',fbX,centerY+1);
+ctx.fillStyle = accent;
+ctx.font = 'bold 19px Arial';
+ctx.textAlign = 'center';
+ctx.fillText('f', fbX, centerY + 1);
 
 // Facebook link
-ctx.fillStyle='#fff';
-ctx.font='700 '+footerFontSize+'px "Hind Siliguri"';
-ctx.textAlign='right';
-ctx.textBaseline='middle';
-ctx.fillText(fbText,w-25,centerY);
+ctx.fillStyle = '#fff';
+ctx.font = '700 ' + footerFontSize + 'px "Hind Siliguri"';
+ctx.textAlign = 'right';
+ctx.textBaseline = 'middle';
+ctx.fillText(fbText, rightEnd, centerY);
 
-}
 
-function downloadCard(type){
- drawCard();
- const canvas=$('canvas');
-
- try{
-  const a=document.createElement('a');
-  a.download='NewsCard-'+Date.now()+(type==='image/png'?'.png':'.jpg');
-  a.href=canvas.toDataURL(type,type==='image/jpeg'?.95:undefined);
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
- }catch(e){
-  alert('ডাউনলোড করা যায়নি। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।');
- }
-}
-
-function resetContent(){
- $('content').value='';
- $('headline').value='';
- $('photo').value='';
- newsImage=null;
- $('suggestions').style.display='none';
- drawCard();
-}
-
-$('photo').addEventListener('change',handlePhoto);
-$('logoFile').addEventListener('change',handleLogo);
-$('saveProfileBtn').addEventListener('click',saveProfile);
-
-['portal','fbLink','headline','date','time','size','template'].forEach(id=>{
- $(id).addEventListener('input',scheduleDraw);
- $(id).addEventListener('change',scheduleDraw);
-});
-
-async function startApp(){
- $('date').value=new Date().toLocaleDateString('en-CA');
-
- loadProfile();
-
- try{
-  await document.fonts.load('700 46px "Hind Siliguri"');
-  await document.fonts.load('400 18px "Hind Siliguri"');
-  await document.fonts.ready;
- }catch(e){
-  console.log('Font loading error:',e);
- }
-
- drawCard();
-}
 
 startApp();
 </script>
