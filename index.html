@@ -223,8 +223,9 @@ function drawCard(){
  const titleY=imageY+imageH+35;
  ctx.fillStyle='#111';
  ctx.font='bold '+(landscape?42:48)+'px Hind Siliguri';
- wrapText(ctx,title,35,titleY,w-70,landscape?55:65,landscape?3:4);
-
+ctx.textAlign = 'center';
+wrapText(ctx,title,w/2,titleY,w-70,landscape?55:65,landscape?3:4);
+ctx.textAlign = 'left';
  ctx.fillStyle='#e52435';
  ctx.fillRect(0,h-85,w,85);
  ctx.fillStyle='#fff';
