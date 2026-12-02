@@ -1097,6 +1097,31 @@ function startApp() {
 
 startApp();
 
+function downloadCard(type){
+  const canvas = document.getElementById('canvas');
+
+  if(!canvas){
+    alert('ফটোকার্ড পাওয়া যায়নি।');
+    return;
+  }
+
+  try{
+    const extension = type === 'image/jpeg' ? 'jpg' : 'png';
+    const link = document.createElement('a');
+
+    link.download = 'NewsCard-Studio.' + extension;
+    link.href = canvas.toDataURL(type, 0.95);
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+  }catch(error){
+    alert('ডাউনলোড করা যাচ্ছে না। আবার চেষ্টা করুন।');
+    console.error(error);
+  }
+}
+
 </script>
 
 </body>
