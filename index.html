@@ -650,6 +650,17 @@ const footerY=h-footerHeight;
 const titleAreaTop=imageY+imageH;
 const titleAreaBottom=footerY;
 const titleAreaHeight=titleAreaBottom-titleAreaTop;
+const headlineBoxPadding = 20;
+const headlineBoxTop = titleAreaTop + headlineBoxPadding;
+const headlineBoxBottom = titleAreaBottom - headlineBoxPadding;
+
+ctx.fillStyle = '#f5f2ec';
+ctx.fillRect(
+  0,
+  headlineBoxTop,
+  w,
+  headlineBoxBottom - headlineBoxTop
+);
 
 const lineHeight=landscape?45:60;
 const fontSize=landscape?36:46;
