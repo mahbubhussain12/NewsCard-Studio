@@ -533,7 +533,46 @@ function drawImageCover(ctx,img,x,y,w,h){
  const sy=(img.height-sh)/2;
  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
 }
+function getCenteredLines(ctx,text,maxWidth,maxLines){
+ const words=String(text).trim().split(/\s+/);
+ const lines=[];
+ let line='';
 
+ for(let i=0;i<words.length;i++){
+  const test=line?line+' '+words[i]:words[i];
+
+  if(ctx.measureText(test).width>maxWidth && line){
+   lines.push(line);
+   line=words[i];
+
+   if(lines.length>=maxLines){
+    break;
+   }
+  }else{
+   line=test;
+  }
+ }
+
+ if(line && lines.length<maxLines){
+  lines.push(line);
+ }
+
+ if(lines.length===maxLines){
+  const last=lines[maxLines-1];
+  const remaining=words.slice(words.indexOf(last.split(' ')[0]));
+  // Keep the final line compact
+  let finalLine=last;
+
+  while(ctx.measureText(finalLine+'…').width>maxWidth && finalLine.length>1){
+   finalLine=finalLine.slice(0,-1);
+  }
+  if(remaining.length>0 && words.join(' ').length>0){
+   lines[maxLines-1]=finalLine+'…';
+  }
+ }
+
+ return lines;
+}
 function drawCard(){
  const canvas=$('canvas');
  const landscape=$('size').value==='landscape';
@@ -606,22 +645,31 @@ function drawCard(){
   ctx.fillText('আপনার নিউজের ছবি এখানে যুক্ত করুন',w/2,imageY+imageH/2);
  }
 
- // Headline
- const titleTop=imageY+imageH+(landscape?35:40);
- const footerHeight=landscape?65:85;
- const footerY=h-footerHeight;
- const lineHeight=landscape?45:60;
- const fontSize=landscape?36:46;
- const maxLines=landscape?2:3;
- const space=Math.max(1,footerY-titleTop-12);
- const allowed=Math.max(1,Math.min(maxLines,Math.floor(space/lineHeight)));
+// Headline - Vertically and horizontally centered
+const footerHeight=landscape?65:85;
+const footerY=h-footerHeight;
 
- ctx.fillStyle='#20232a';
- ctx.font='700 '+fontSize+'px "Hind Siliguri"';
- ctx.textAlign='center';
- ctx.textBaseline='alphabetic';
+const titleAreaTop=imageY+imageH;
+const titleAreaBottom=footerY;
+const titleAreaHeight=titleAreaBottom-titleAreaTop;
 
- drawWrapped(ctx,title,w/2,titleTop,w-90,lineHeight,allowed);
+const lineHeight=landscape?45:60;
+const fontSize=landscape?36:46;
+const maxLines=landscape?2:3;
+
+ctx.fillStyle='#20232a';
+ctx.font='700 '+fontSize+'px "Hind Siliguri"';
+ctx.textAlign='center';
+ctx.textBaseline='middle';
+
+const lines=getCenteredLines(ctx,title,w-90,maxLines);
+
+const totalTextHeight=lines.length*lineHeight;
+let startY=titleAreaTop+(titleAreaHeight-totalTextHeight)/2+lineHeight/2;
+
+lines.forEach((line,index)=>{
+ ctx.fillText(line,w/2,startY+(index*lineHeight));
+});
 
  // Footer
  ctx.fillStyle=accent;
