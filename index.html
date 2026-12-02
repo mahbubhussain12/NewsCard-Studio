@@ -238,7 +238,40 @@ ctx.textAlign = 'left';
  ctx.textAlign='left';
 }
 
+
 function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+ const words=text.split(/\s+/);
+ let line='',lines=0;
+
+ ctx.textAlign='center';
+
+ for(let i=0;i<words.length;i++){
+  const test=line?line+' '+words[i]:words[i];
+
+  if(ctx.measureText(test).width>maxWidth&&line){
+   ctx.fillText(line,x,y);
+   y+=lineHeight;
+   lines++;
+   line=words[i];
+   if(lines>=maxLines-1)break;
+  }else{
+   line=test;
+  }
+ }
+
+ if(line){
+  if(lines>=maxLines-1){
+   while(ctx.measureText(line+'…').width>maxWidth&&line.length){
+    line=line.slice(0,-1);
+   }
+   line+='…';
+  }
+  ctx.fillText(line,x,y);
+ }
+
+ ctx.textAlign='left';
+}
+
  const words=text.split(/\s+/);
  let line='',lines=0;
  for(let i=0;i<words.length;i++){
